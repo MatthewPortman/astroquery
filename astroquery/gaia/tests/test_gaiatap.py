@@ -670,7 +670,7 @@ def test_launch_job_async_json_format(tmp_path_factory, column_attrs_launch_json
     output_file = str(d)
     dump_to_file = True
     output_format = 'json'
-    query = "SELECT TOP 1 source_id, ra, dec, parallax from gaiadr3.gaia_source"
+    query = "SELECT TOP 1 source_id, ra, dec, parallax from gaiadr4.gaia_source"
 
     job = mock_querier_async_json.launch_job_async(query, output_file=output_file, output_format=output_format,
                                                    dump_to_file=dump_to_file)
@@ -699,7 +699,7 @@ def test_launch_job_json_format(tmp_path_factory, column_attrs_launch_json, mock
     output_file = str(d)
     dump_to_file = True
     output_format = 'json'
-    query = "SELECT TOP 1 source_id, ra, dec, parallax from gaiadr3.gaia_source"
+    query = "SELECT TOP 1 source_id, ra, dec, parallax from gaiadr4.gaia_source"
 
     job = mock_querier_json.launch_job(query, output_file=output_file, output_format=output_format,
                                        dump_to_file=dump_to_file)
@@ -725,7 +725,7 @@ def test_launch_job_json_format(tmp_path_factory, column_attrs_launch_json, mock
 def test_launch_job_json_format_no_dump(tmp_path_factory, column_attrs_launch_json, mock_querier_json):
     dump_to_file = False
     output_format = 'json'
-    query = "SELECT TOP 1 source_id, ra, dec, parallax from gaiadr3.gaia_source"
+    query = "SELECT TOP 1 source_id, ra, dec, parallax from gaiadr4.gaia_source"
 
     job = mock_querier_json.launch_job(query, output_format=output_format, dump_to_file=dump_to_file)
 
@@ -751,7 +751,7 @@ def test_launch_job_async_vot_format_no_dump_names(tmp_path_factory, column_attr
                                                    mock_querier_async_names_new):
     dump_to_file = False
     output_format = 'votable_plain'
-    query = "SELECT TOP 1 source_id, ra, dec, parallax from gaiadr3.gaia_source"
+    query = "SELECT TOP 1 source_id, ra, dec, parallax from gaiadr4.gaia_source"
 
     assert mock_querier_async_names_new.USE_NAMES_OVER_IDS is True
 
@@ -781,7 +781,7 @@ def test_launch_job_async_vot_format_no_dump_ids(tmp_path_factory, column_attrs_
                                                  mock_querier_async_ids_new):
     dump_to_file = False
     output_format = 'votable_plain'
-    query = "SELECT TOP 1 source_id, ra, dec, parallax from gaiadr3.gaia_source"
+    query = "SELECT TOP 1 source_id, ra, dec, parallax from gaiadr4.gaia_source"
 
     assert mock_querier_async_ids_new.USE_NAMES_OVER_IDS is False
 
@@ -814,7 +814,7 @@ def test_launch_job_vot_format_names(tmp_path_factory, column_attrs_lower_case_n
     output_file = str(d)
     dump_to_file = True
     output_format = 'votable_plain'
-    query = "SELECT TOP 1 source_id, ra, dec, parallax from gaiadr3.gaia_source"
+    query = "SELECT TOP 1 source_id, ra, dec, parallax from gaiadr4.gaia_source"
 
     job = mock_querier_names_new.launch_job(query, output_file=output_file, output_format=output_format,
                                             dump_to_file=dump_to_file)
@@ -844,7 +844,7 @@ def test_launch_job_vot_format_ids(tmp_path_factory, column_attrs_upper_case_new
     output_file = str(d)
     dump_to_file = True
     output_format = 'votable_plain'
-    query = "SELECT TOP 1 source_id, ra, dec, parallax from gaiadr3.gaia_source"
+    query = "SELECT TOP 1 source_id, ra, dec, parallax from gaiadr4.gaia_source"
 
     job = mock_querier_ids_new.launch_job(query, output_file=output_file, output_format=output_format,
                                           dump_to_file=dump_to_file)
@@ -871,7 +871,7 @@ def test_cone_search_and_changing_MAIN_GAIA_TABLE(mock_querier_async):
     # Regression test for #2093 and #2099 - changing the MAIN_GAIA_TABLE
     # had no effect.
     job = mock_querier_async.cone_search_async(SKYCOORD, radius=RADIUS)
-    assert 'gaiadr3.gaia_source' in job.parameters['query']
+    assert 'gaiadr4.gaia_source' in job.parameters['query']
     with conf.set_temp("MAIN_GAIA_TABLE", "name_from_conf"):
         job = mock_querier_async.cone_search_async(SKYCOORD, radius=RADIUS)
         assert "name_from_conf" in job.parameters["query"]
@@ -1536,9 +1536,9 @@ def test_cross_match_basic_3(monkeypatch, background, mock_querier_async):
 
     def load_table_monkeypatched_2(self, table, verbose):
         tap_table_a = make_table_metadata("user_hola.tableA")
-        tap_table_b = make_table_metadata("gaiadr3.gaia_source")
+        tap_table_b = make_table_metadata("gaiadr4.gaia_source")
 
-        return_val = {"user_hola.tableA": tap_table_a, "gaiadr3.gaia_source": tap_table_b}
+        return_val = {"user_hola.tableA": tap_table_a, "gaiadr4.gaia_source": tap_table_b}
         return return_val[table]
 
     def update_user_table(self, table_name, list_of_changes, verbose):
@@ -1574,9 +1574,9 @@ def test_cross_match_basic_wrong_column(monkeypatch, background, mock_querier_as
 
     def load_table_monkeypatched(self, table, verbose):
         tap_table_a = make_table_metadata("user_hola.tableA")
-        tap_table_b = make_table_metadata("gaiadr3.gaia_source")
+        tap_table_b = make_table_metadata("gaiadr4.gaia_source")
 
-        return_val = {"user_hola.tableA": tap_table_a, "gaiadr3.gaia_source": tap_table_b}
+        return_val = {"user_hola.tableA": tap_table_a, "gaiadr4.gaia_source": tap_table_b}
         return return_val[table]
 
     def update_user_table(self, table_name, list_of_changes, verbose):
