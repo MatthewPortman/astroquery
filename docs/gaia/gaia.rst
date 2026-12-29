@@ -82,13 +82,13 @@ This query searches for all the objects contained in an arbitrary rectangular pr
 WARNING: This method implements the ADQL BOX function that is deprecated in the latest version of the standard
 (ADQL 2.1,  see: https://ivoa.net/documents/ADQL/20231107/PR-ADQL-2.1-20231107.html#tth_sEc4.2.9).
 
-It is possible to choose which data release to query, by default the Gaia DR3 catalogue is used. For example
+It is possible to choose which data release to query, by default the Gaia DR4 catalogue is used. For example
 
 .. doctest-remote-data::
 
   >>> from astroquery.gaia import Gaia
-  >>> Gaia.MAIN_GAIA_TABLE = "gaiadr2.gaia_source"  # Select Data Release 2
-  >>> Gaia.MAIN_GAIA_TABLE = "gaiadr3.gaia_source"  # Reselect Data Release 3, default
+  >>> Gaia.MAIN_GAIA_TABLE = "gaiadr3.gaia_source"  # Select Data Release 3
+  >>> Gaia.MAIN_GAIA_TABLE = "gaiadr4.gaia_source"  # Reselect Data Release 4, default
 
 The following example searches for all the sources contained in an squared region of side = 0.1
 degrees around an specific point in RA/Dec coordinates. The results are sorted by distance (``dist``) in ascending order.
